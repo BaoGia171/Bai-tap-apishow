@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mono — Cửa hàng của bạn</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">Một chút mới mẻ, cho mỗi ngày của bạn.</div>
+<header class="container"><a class="logo" href="index.html">mono.</a><a href="#products" class="nav">Khám phá sản phẩm ↗</a><button id="cart-button" type="button" popovertarget="cart-panel" aria-label="Mở giỏ hàng">Giỏ hàng <span id="cart-count">0</span></button></header>
+<main class="container">
+<section class="hero"><div><p class="eyebrow">THE EVERYDAY COLLECTION</p><h1>Điều nhỏ bé.<br><span>Niềm vui lớn.</span></h1><p class="description">Khám phá những món đồ yêu thích cho cuộc sống mỗi ngày. Đơn giản, tiện dụng và đầy cảm hứng.</p><a class="button primary hero-link" href="#products">Mua sắm ngay ↗</a></div><div class="hero-art" aria-hidden="true"><div class="bag">mono.</div></div></section>
+<section id="products"><div class="catalog-heading"><div><p class="eyebrow">CHỌN MỘT ĐIỀU BẠN THÍCH</p><h2>Khám phá sản phẩm <span id="product-count"></span></h2></div></div><div class="summary">Giá hiển thị bằng USD · Dữ liệu từ DummyJSON</div><div class="showData" aria-live="polite"></div></section>
+</main>
+<footer class="container"><span class="logo">mono.</span><p>Những lựa chọn nhỏ, cho một ngày tốt hơn.</p><span>Cửa hàng demo</span></footer>
+
+
+<!-- Khung giỏ hàng: bạn tự viết logic thêm/xóa và cập nhật số lượng, tổng tiền. -->
+<aside id="cart-panel" class="cart-panel" popover aria-labelledby="cart-title">
+    <div class="cart-header">
+        <div><p class="eyebrow">YOUR EVERYDAY PICKS</p><h2 id="cart-title">Giỏ hàng <span id="cart-item-count">(0)</span></h2></div>
+        <button class="cart-close" type="button" popovertarget="cart-panel" popovertargetaction="hide" aria-label="Đóng giỏ hàng">×</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <p id="cart-empty" class="cart-empty">Giỏ hàng đang trống.<br>Thêm một món đồ bạn yêu thích nhé!</p>
+    <div class="cart-footer">
+        <div class="cart-subtotal"><span>Tạm tính</span><span id="cart-subtotal">$0.00</span></div>
+        <div class="cart-subtotal"><span>Phí vận chuyển</span><span>Miễn phí</span></div>
+        <div class="cart-grand-total"><span>Tổng thanh toán</span><strong id="cart-total" aria-live="polite">$0.00</strong></div>
+        <p class="cart-currency">Đơn vị: USD</p>
+        <button id="checkout-button" class="button primary cart-checkout" type="button" data-action="checkout">Thanh toán <span aria-hidden="true">↗</span></button>
+        <button class="cart-continue" type="button" popovertarget="cart-panel" popovertargetaction="hide">Tiếp tục mua sắm</button>
+    </div>
+</aside>
+<!-- Mẫu cấu trúc một dòng giỏ hàng, không chứa dữ liệu sản phẩm cố định.
+     Clone template rồi điền dữ liệu API khi bạn viết chức năng giỏ hàng. -->
+<template id="cart-item-template">
+    <article class="cart-item" data-product-id="" data-unit-price="">
+        <img class="cart-item-image" alt="">
+        <div class="cart-item-details">
+            <span class="cart-category" data-role="category"></span>
+            <h3 data-role="title"></h3>
+            <p class="cart-unit-price">Đơn giá: <span data-role="unit-price"></span></p>
+            <div class="cart-item-controls">
+                <div class="quantity-control" role="group" aria-label="Số lượng sản phẩm">
+                    <button type="button" data-action="decrease" aria-label="Giảm số lượng">−</button>
+                    <input type="number" min="1" step="1" value="1" inputmode="numeric" data-role="quantity" aria-label="Số lượng">
+                    <button type="button" data-action="increase" aria-label="Tăng số lượng">+</button>
+                </div>
+                <button class="cart-remove" type="button" data-action="remove">Xóa</button>
+            </div>
+            <div class="cart-line-total"><span>Thành tiền <small data-role="price-calculation"></small></span><strong data-role="line-total"></strong></div>
+        </div>
+    </article>
+</template>
+<script src="showApi.js"></script>
+</body>
+</html>
+
+
+
